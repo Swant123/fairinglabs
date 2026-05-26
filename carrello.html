@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il tuo Equipaggiamento | Fairing Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { theme: { extend: { colors: { brand: { dark: '#0a0a0a', light: '#fbfbfb', accent: '#6366f1' } } } } }</script>
+</head>
+<body class="bg-brand-light text-brand-dark antialiased pt-24">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-brand-light/80 backdrop-blur-md border-b border-zinc-200/50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="text-xl font-black tracking-widest uppercase">Fairing Labs</a>
+            <a href="index.html" class="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-black transition-colors">Continua lo Shopping</a>
+        </div>
+    </nav>
+
+    <!-- LAYOUT DISLOCATO SU PAGINA INTERA -->
+    <main class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
+        
+        <!-- Tabella Prodotti Selezionati (2 Terzi della pagina) -->
+        <div class="lg:col-span-2">
+            <h1 class="text-2xl font-black uppercase tracking-tight mb-8">Il tuo Carrello</h1>
+            <div id="cart-list" class="space-y-6">
+                <!-- Generato via JS -->
+            </div>
+        </div>
+
+        <!-- Sezione Checkout e Modulo di Spedizione Dedicato (1 Terzo) -->
+        <div class="bg-white border border-zinc-200 p-6 shadow-sm h-fit">
+            <h2 class="text-sm font-bold uppercase tracking-wider border-b pb-4 mb-4">Riepilogo e Pagamento</h2>
+            
+            <form onsubmit="processOrder(event)" class="space-y-3 text-xs mb-6">
+                <input type="text" required class="w-full border border-zinc-200 p-3 bg-zinc-50 focus:outline-none focus:border-brand-accent" placeholder="NOME E COGNOME">
+                <input type="text" required class="w-full border border-zinc-200 p-3 bg-zinc-50 focus:outline-none focus:border-brand-accent" placeholder="INDIRIZZO DI SPEDIZIONE">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" required class="w-full border border-zinc-200 p-3 bg-zinc-50 focus:outline-none focus:border-brand-accent" placeholder="CITTÀ">
+                    <input type="text" required class="w-full border border-zinc-200 p-3 bg-zinc-50 focus:outline-none focus:border-brand-accent" placeholder="CAP">
+                </div>
+                <div class="pt-4 border-t border-dashed">
+                    <input type="text" required maxlength="19" class="w-full border border-zinc-200 p-3 bg-zinc-50 focus:outline-none focus:border-brand-accent mb-2" placeholder="NUMERO CARTA (**** **** **** ****)">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" required maxlength="5" class="w-full border border-zinc-200 p-3 bg-zinc-50 focus:outline-none focus:border-brand-accent" placeholder="MM/AA">
+                        <input type="password" required maxlength="3" class="w-full border border-zinc-200 p-3 bg-zinc-50 focus:outline-none focus:border-brand-accent" placeholder="CVV">
+                    </div>
+                </div>
+            </form>
+
+            <div class="border-t pt-4 space-y-2 text-sm uppercase font-bold">
+                <div class="flex justify-between text-zinc-400 text-xs"><span>Spedizione</span><span>Gratuita Express</span></div>
+                <div class="flex justify-between text-lg"><span>Totale:</span><span id="final-total" class="text-brand-accent">€0</span></div>
+            </div>
+
+            <button onclick="processOrder(event)" class="w-full bg-brand-dark text-white text-xs font-bold uppercase tracking-widest py-4 mt-6 hover:bg-brand-accent transition-colors duration-300">
+                Concludi l'ordine d'acquisto
+            </button>
+        </div>
+    </main>
+
+    <script>
+        function renderCartPage() {
+            const cart = JSON.parse(localStorage.getItem('fairing_cart')) || [];
+            const listContainer = document.getElementById('cart-list');
+            const totalContainer = document.getElementById('final-total');
+            
+            if(cart.length === 0) {
+                listContainer.innerHTML = `<p class="text-zinc-400 italic text-sm">Il carrello è privo di moduli attivi. Torna alla home per selezionare un sistema.</p>`;
+                totalContainer.textContent = "€0";
+                return;
+            }
+
+            let sum = 0;
+            listContainer.innerHTML = cart.map((item, index) => {
+                sum += item.price * item.quantity;
+                return `
+                    <div class="flex items-center justify-between border-b border-zinc-100 pb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-20 auto aspect-[3/4] bg-cover bg-center" style="background-image: url('${item.img}')"></div>
+                            <div>
+                                <h3 class="text-md font-bold uppercase tracking-tight">${item.name}</h3>
+                                <p class="text-xs text-zinc-400 mt-1">Quantità: ${item.quantity} &middot; Prezzo unitario: €${item.price}</p>
+                            </div>
+                        </div>
+                        <button onclick="removeItem(${index})" class="text-xs uppercase font-bold tracking-widest text-zinc-400 hover:text-red-500 transition-colors">Elimina</button>
+                    </div>
+                `;
+            }).join('');
+            
+            totalContainer.textContent = `€${sum}`;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('fairing_cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('fairing_cart', JSON.stringify(cart));
+            renderCartPage();
+        }
+
+        function processOrder(event) {
+            event.preventDefault();
+            const cart = JSON.parse(localStorage.getItem('fairing_cart')) || [];
+            if(cart.length === 0) return alert("Nessun articolo da acquistare.");
+
+            alert("⚡ Gateway di Pagamento Connesso!\n\nIl tuo acquisto su Fairing Labs è andato a buon fine. Riceverai i dettagli dell'ordine via mail.");
+            localStorage.removeItem('fairing_cart');
+            window.location.href = "index.html"; // Torna alla home pulito
+        }
+
+        window.onload = renderCartPage;
+    </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borsa paillettes | Fairing Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#C5A065',
+                            dark: '#1A1A1A',
+                            light: '#F5F5F7',
+                            muted: '#A1A1A6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-light text-brand-dark antialiased pt-28">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-sm border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center">
+                <span class="font-black tracking-widest text-sm uppercase">Fairing Labs</span>
+            </a>
+            <a href="carrello.html" class="relative p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
+                <span id="cart-count" class="absolute top-0 right-0 bg-brand-dark text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+        
+        <div class="relative group">
+            <div id="carousel" class="aspect-[4/3] overflow-hidden border border-zinc-200 shadow-sm relative bg-white">
+                <img id="img-1" src="borsa_uncinetto.png" alt="Sequins Crochet Tote - Vista superiore" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500">
+                <img id="img-2" src="borsa1.png" alt="Sequins Crochet Tote - Dettaglio paillettes" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 opacity-0 hidden">
+                <img id="img-3" src="borsa2.png" alt="Sequins Crochet Tote - Vista d'insieme" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-500 opacity-0 hidden">
+            </div>
+            
+            <button onclick="prevImg()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+            </button>
+            <button onclick="nextImg()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+            
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-10">
+                <div id="dot1" class="w-2.5 h-2.5 rounded-full bg-brand-dark transition-colors"></div>
+                <div id="dot2" class="w-2.5 h-2.5 rounded-full bg-zinc-300 transition-colors"></div>
+                <div id="dot3" class="w-2.5 h-2.5 rounded-full bg-zinc-300 transition-colors"></div>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-between py-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Laboratorio Manifatturiero</span>
+                <h1 class="text-4xl font-black uppercase tracking-tight mt-2 mb-4">Sequins Crochet Tote</h1>
+                <p class="text-2xl font-bold text-brand-dark mb-6">€240</p>
+                <p class="text-sm text-zinc-600 font-light leading-relaxed mb-10">
+                    Sinfonia tattile ad alta intensità strutturale. Questa borsa è interamente realizzata a mano intrecciando un compatto cordino di cotone rosa con dischi polimerici cangianti. La disposizione geometrica delle paillettes crea un guscio riflettente che reagisce dinamicamente ad ogni angolo di luce, contrastando la morbidezza organica dei doppi manici superiori.
+                </p>
+
+                <div class="border-t border-b border-zinc-200 py-6 space-y-4 text-xs uppercase tracking-wider font-medium text-brand-muted mb-10">
+                    <div class="flex justify-between"><span>Architettura</span><span class="text-brand-dark font-bold">Intreccio Manuale Strutturato</span></div>
+                    <div class="flex justify-between"><span>Materiali</span><span class="text-brand-dark font-bold">Cotone Compatto, Paillettes Iridescenti</span></div>
+                    <div class="flex justify-between"><span>Finitura hardware</span><span class="text-brand-dark font-bold">Piedini Protettivi Metallici</span></div>
+                </div>
+            </div>
+
+            <button onclick="addToCartSilent(1, 'Sequins Crochet Tote', 240, 'borsa_uncinetto.png')" class="w-full bg-brand-dark text-white py-5 text-xs font-bold uppercase tracking-widest hover:bg-brand-gold transition-colors duration-300">
+                Aggiungi al Carrello
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // Logica localStorage Carrello
+        function addToCartSilent(id, name, price, img) {
+            let cart = JSON.parse(localStorage.getItem('fairing_cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) existing.quantity++;
+            else cart.push({ id, name, price, img, quantity: 1 });
+            
+            localStorage.setItem('fairing_cart', JSON.stringify(cart));
+            updateBadge();
+            alert("Sistema aggiunto al carrello.");
+        }
+
+        function updateBadge() {
+            const cart = JSON.parse(localStorage.getItem('fairing_cart')) || [];
+            document.getElementById('cart-count').textContent = cart.reduce((acc, i) => acc + i.quantity, 0);
+        }
+        updateBadge();
+
+        // Logica Carosello a 3 Immagini
+        let currentImg = 1;
+        const totalImages = 3;
+
+        function showImg(imgNum) {
+            // Nascondi tutte le immagini e resetta i pallini
+            for (let i = 1; i <= totalImages; i++) {
+                const img = document.getElementById(`img-${i}`);
+                const dot = document.getElementById(`dot${i}`);
+                
+                if (i === imgNum) {
+                    img.classList.remove('hidden', 'opacity-0');
+                    img.classList.add('opacity-100');
+                    dot.classList.remove('bg-zinc-300');
+                    dot.classList.add('bg-brand-dark');
+                } else {
+                    img.classList.add('hidden', 'opacity-0');
+                    img.classList.remove('opacity-100');
+                    dot.classList.remove('bg-brand-dark');
+                    dot.classList.add('bg-zinc-300');
+                }
+            }
+            currentImg = imgNum;
+        }
+
+        function nextImg() {
+            let next = currentImg + 1;
+            if (next > totalImages) next = 1;
+            showImg(next);
+        }
+
+        function prevImg() {
+            let prev = currentImg - 1;
+            if (prev < 1) prev = totalImages;
+            showImg(prev);
+        }
+    </script>
+</body>
+</html>

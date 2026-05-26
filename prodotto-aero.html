@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero Pack 01 | Fairing Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { theme: { extend: { colors: { brand: { dark: '#0a0a0a', light: '#fbfbfb', accent: '#6366f1' } } } } }</script>
+</head>
+<body class="bg-brand-light text-brand-dark antialiased pt-24">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-brand-light/80 backdrop-blur-md border-b border-zinc-200/50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="text-xl font-black tracking-widest uppercase">Fairing Labs</a>
+            <a href="carrello.html" class="relative p-2 hover:text-brand-accent transition-colors" aria-label="Vai al Carrello">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1,0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0,1-1.12-1.243l1.264-12A1.125 1.125 0 0,1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1,1-.75 0 .375.375 0 0,1 .75 0Zm7.5 0a.375.375 0 1,1-.75 0 .375.375 0 0,1 .75 0Z" /></svg>
+                <span id="cart-count" class="absolute top-0 right-0 bg-brand-dark text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="bg-zinc-100 aspect-[3/4] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=800" alt="Aero Pack 01" class="w-full h-full object-cover">
+        </div>
+
+        <div class="flex flex-col justify-between py-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Sistemi di Carico</span>
+                <h1 class="text-4xl font-black uppercase tracking-tight mt-2 mb-4">Aero Pack 01</h1>
+                <p class="text-2xl font-bold text-brand-accent mb-6">€180</p>
+                <p class="text-sm text-zinc-600 font-light leading-relaxed mb-8">Lo zaino Aero Pack 01 offre una resistenza totale all'acqua e una tasca interna ammortizzata e sospesa per laptop fino a 16". Tessuto balistico ad alta densità.</p>
+
+                <div class="border-t border-b border-zinc-200 py-4 space-y-3 text-xs uppercase tracking-wider font-medium text-zinc-400 mb-8">
+                    <div class="flex justify-between"><span>Capacità</span><span class="text-black font-bold">24 Litri</span></div>
+                    <div class="flex justify-between"><span>Materiale</span><span class="text-black font-bold">Cordura Ballistic 1680D</span></div>
+                </div>
+            </div>
+
+            <button onclick="addToCartSilent(1, 'Aero Pack 01', 180, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=800')" class="w-full bg-brand-dark text-white py-4 text-xs font-bold uppercase tracking-widest hover:bg-brand-accent transition-colors duration-300">
+                Aggiungi al Carrello
+            </button>
+        </div>
+    </main>
+
+    <script>
+        function addToCartSilent(id, name, price, img) {
+            let cart = JSON.parse(localStorage.getItem('fairing_cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) existing.quantity++;
+            else cart.push({ id, name, price, img, quantity: 1 });
+            
+            localStorage.setItem('fairing_cart', JSON.stringify(cart));
+            updateBadge();
+            alert("Modulo aggiunto al carrello con successo. Puoi continuare l'esplorazione.");
+        }
+
+        function updateBadge() {
+            const cart = JSON.parse(localStorage.getItem('fairing_cart')) || [];
+            document.getElementById('cart-count').textContent = cart.reduce((acc, i) => acc + i.quantity, 0);
+        }
+        updateBadge();
+    </script>
+</body>
+</html>
